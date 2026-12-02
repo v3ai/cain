@@ -9,5 +9,7 @@
     "Alt-q": "Quit",
     "Alt-2": "ToggleMacro",
     "Alt-3": "PlayMacro",
+    "Alt-B": "SelectWordLeft",
+    "Alt-W": "SelectWordRight",
     "CtrlUnderscore": "lua:comment.comment"
 }

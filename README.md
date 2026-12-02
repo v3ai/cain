@@ -39,7 +39,7 @@ live anywhere.
 | `programs`       | yes     |        | micro git xclip kitty make gawk input-remapper inkscape virt-manager qemu-system suckless-tools |
 | `server-programs`|         | yes    | micro git kitty-terminfo (so ssh from kitty works) |
 | `dotfiles`       | yes     | yes    | `~/.bashrc` |
-| `micro`          | yes     | yes    | micro bindings and settings |
+| `micro`          | yes     | yes    | micro bindings and settings (copy/paste works over ssh, see [Micro](#micro)) |
 | `claude`         | yes     | yes    | Claude Code config: `~/.claude/CLAUDE.md` and `~/.claude/settings.json` |
 | `input-remapper` | yes     |        | input-remapper config and my keyboard preset; enables the daemon so the preset loads at boot |
 | `terminal`       | yes     |        | kitty as the default terminal (with the GNOME Terminal icon), kitty config, fast-start launchers in `~/.local/bin`, and ble.sh so the bash prompt has Alt+Shift+hjkl selection and Ctrl+C copy (`~/.blerc`) |
@@ -116,6 +116,19 @@ the part it belongs to.
   matches in columns above a new prompt, with readline's "Display all N possibilities?
   (y or n)" question for 100+ and its `--More--` pager. With `completion-ignore-case` it keeps
   the case you typed, and lines ble.sh leaves behind aren't greyed out.
+
+### Micro
+
+* Copy and paste work over ssh: `"clipboard": "terminal"` makes micro copy through the
+  terminal (an OSC 52 escape code that kitty puts on your computer's clipboard) instead of
+  through xclip, which a server doesn't have. Before, a copy on a server stayed inside
+  micro, so pasting gave you whatever was on your own clipboard. It works the same on the
+  desktop.
+* Select with the mouse or Shift+arrows, then Ctrl+C copies (kitty only copies itself when
+  *it* has a selection, so the key goes through to micro). Ctrl+V is kitty's paste, which
+  micro takes as typed-in text, on any machine.
+* Needs micro 2.0.9 or newer (Ubuntu 22.04+, Debian 12+) and a terminal that supports OSC 52
+  (kitty does; GNOME Terminal doesn't).
 
 ### Cinnamon settings
 
