@@ -1,11 +1,3 @@
-# Over ssh from kitty, TERM is xterm-kitty. A machine without kitty's terminfo (the
-# kitty-terminfo package, which "cain -i server" installs) can't use it: clear, less and
-# micro fail with "'xterm-kitty': unknown terminal type". Fall back to xterm-256color there.
-if [[ $- == *i* && $TERM == xterm-kitty ]] && command -v infocmp >/dev/null &&
-    ! infocmp xterm-kitty >/dev/null 2>&1; then
-    export TERM=xterm-256color
-fi
-
 # Early prompt: ble.sh takes ~0.3s to load, which left new terminals blank. Draw a copy of
 # the prompt (and window title) right away; at the end of this file ble-attach draws the
 # identical real one over it (keys typed meanwhile still count).
@@ -196,9 +188,11 @@ alias maxbid="python3 ~/Desktop/auction-stuff/maxbid.py"
 alias llm="open https://claude.ai/ && open https://chatgpt.com/ && open https://gemini.google.com/ && open https://www.perplexity.ai/"
 alias vnv="python3 -m venv venv"
 alias src="source ./venv/bin/activate"
-alias website="ssh rhett@192.3.60.227"
-alias vps="ssh rhett@163.245.197.62"
+alias vps1="ssh rhett@192.3.60.227"
+alias vps2="ssh ubuntu@158.23.145.98"
+alias vps3="ssh rhett@75.119.150.82"
 alias viv="/home/rhett/Desktop/2025.2/Vivado/bin/vivado"
+alias cld="cd ~/cld && claude agents"
 
 blackboard(){
 	open	https://ualearn.blackboard.com/ultra/courses/_406718_1/outline
@@ -486,3 +480,18 @@ elif [[ ${_early_prompt_shown-} ]]; then
     printf '\r\e[K'   # ble.sh failed to load: clear the early prompt so bash's own isn't doubled
 fi
 unset _early_prompt_shown
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# sky130 open-source chip design tools (added for install_2026_02_02)
+export PDK_ROOT="/usr/local/share/pdk"
+export PDK="sky130A"
+export TECHPATH="/usr/local/share/pdk"
+alias magic='magic -rcfile $PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicrc'
+alias netgen='netgen-lvs'
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/rhett/.local/bin:$PATH"

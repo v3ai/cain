@@ -1,3 +1,5 @@
 #!/bin/sh
 # Open a kitty window in the already-running kitty process if there is one (much faster).
-exec "$HOME/.local/bin/kitty" --single-instance "$@"
+# The "kitty-right" instance name makes the terminal-right-tile@local Cinnamon extension
+# tile the window to the right half before it is shown.
+exec "$HOME/.local/bin/kitty" --single-instance --name kitty-right "$@"

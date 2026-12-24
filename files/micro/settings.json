@@ -1,4 +1,5 @@
 {
     "clipboard": "terminal",
+    "colorscheme": "monokai",
     "matchbrace": false
 }

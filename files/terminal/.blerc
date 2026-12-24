@@ -13,13 +13,36 @@ bleopt exec_errexit_mark=
 bleopt exec_exit_mark=
 bleopt exec_elapsed_mark=
 
-# Alt+Shift+h/j/k/l extend the selection (left/down/up/right).
-# kitty sends Alt+Shift+h as ESC H, which ble.sh reads as M-H; bind both spellings.
-for _k in H S-h; do ble-bind -f "M-$_k" '@marked backward-char'; done
-for _k in L S-l; do ble-bind -f "M-$_k" '@marked forward-char';  done
-for _k in K S-k; do ble-bind -f "M-$_k" '@marked backward-line'; done
-for _k in J S-j; do ble-bind -f "M-$_k" '@marked forward-line';  done
-unset _k
+# Alt+Shift+h/l/k/j/b/w select (char left/right, line up/down, word left/right).
+# kitty sends Alt+Shift+h as ESC H (ble.sh: M-H), or as M-S-h while ble.sh has kitty's keyboard
+# protocol on, so bind both spellings. Once a selection starts ble.sh switches to its "selection"
+# keymap; the keys must be bound there too (plain movement) or every press starts a new selection.
+function my/blerc/bind-select {
+  local k
+  for k in "M-$1" "M-S-${1,}"; do
+    ble-bind -m emacs     -f "$k" "@marked $2"
+    ble-bind -m selection -f "$k" "$2"
+  done
+}
+my/blerc/bind-select H backward-char
+my/blerc/bind-select L forward-char
+my/blerc/bind-select K backward-line
+my/blerc/bind-select J forward-line
+my/blerc/bind-select B backward-cword
+my/blerc/bind-select W forward-cword
+
+# Ctrl+a (and Alt+a, which input-remapper turns into Ctrl+a) selects the whole line, like micro.
+# Start of line is still on Home (Alt+n via input-remapper).
+function ble/widget/my/select-all {
+  _ble_edit_mark=0
+  _ble_edit_ind=${#_ble_edit_str}
+  _ble_edit_mark_active=S
+  [[ $_ble_decode_keymap == selection ]] || ble/decode/keymap/push selection
+}
+ble-bind -m emacs -f C-a my/select-all
+
+# Selection colour: white background, dark text (same as micro's selection)
+ble-face region='fg=235,bg=15'
 
 # Selected text -> system clipboard (X11)
 function my/blerc/region-text {
