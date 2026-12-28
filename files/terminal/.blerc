@@ -12,6 +12,7 @@ bleopt prompt_eol_mark=
 bleopt exec_errexit_mark=
 bleopt exec_exit_mark=
 bleopt exec_elapsed_mark=
+bleopt edit_marker=              # "[ble: reload]" after re-sourcing ~/.bashrc (rc)
 
 # Alt+Shift+h/l/k/j/b/w select (char left/right, line up/down, word left/right).
 # kitty sends Alt+Shift+h as ESC H (ble.sh: M-H), or as M-S-h while ble.sh has kitty's keyboard

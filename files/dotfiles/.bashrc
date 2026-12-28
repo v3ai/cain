@@ -190,9 +190,10 @@ alias vnv="python3 -m venv venv"
 alias src="source ./venv/bin/activate"
 alias vps1="ssh rhett@192.3.60.227"
 alias vps2="ssh ubuntu@158.23.145.98"
-alias vps3="ssh rhett@75.119.150.82"
+alias vps3="ssh rhett@13.140.45.73"
 alias viv="/home/rhett/Desktop/2025.2/Vivado/bin/vivado"
 alias cld="cd ~/cld && claude agents"
+alias top="btop"
 
 blackboard(){
 	open	https://ualearn.blackboard.com/ultra/courses/_406718_1/outline
@@ -495,3 +496,6 @@ alias netgen='netgen-lvs'
 
 # Added by Antigravity CLI installer
 export PATH="/home/rhett/.local/bin:$PATH"
+
+# opencode
+export PATH=/home/rhett/.opencode/bin:$PATH
