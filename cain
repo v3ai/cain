@@ -26,7 +26,7 @@ DESKTOP="programs dotfiles micro claude input-remapper cinnamon terminal backgro
 SERVER="server-programs dotfiles micro claude"
 
 # Programs to install with apt
-DESKTOP_PROGRAMS="micro git xclip kitty make gawk input-remapper inkscape virt-manager qemu-system suckless-tools"
+DESKTOP_PROGRAMS="micro git xclip kitty make gawk input-remapper inkscape virt-manager qemu-system suckless-tools python3-gi gir1.2-gtk-3.0"
 SERVER_PROGRAMS="micro git kitty-terminfo"
 
 # Who git commits as
@@ -47,6 +47,7 @@ files_to_track() {
     track cinnamon        files/cinnamon/spices               ~/.config/cinnamon/spices
     track background      files/backgrounds                   ~/.local/share/backgrounds/cain
     track terminal        files/terminal/kitty.conf           ~/.config/kitty/kitty.conf
+    track terminal        files/terminal/close-dialog.py      ~/.config/kitty/close-dialog.py
     track terminal        files/terminal/kitty.app.png        ~/.config/kitty/kitty.app.png
     track terminal        files/terminal/kitty.app-128.png    ~/.config/kitty/kitty.app-128.png
     track terminal        files/terminal/kitty                ~/.local/bin/kitty

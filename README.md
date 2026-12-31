@@ -36,7 +36,7 @@ live anywhere.
 
 | part             | desktop | server | what it is |
 |------------------|:-------:|:------:|------------|
-| `programs`       | yes     |        | micro git xclip kitty make gawk input-remapper inkscape virt-manager qemu-system suckless-tools |
+| `programs`       | yes     |        | micro git xclip kitty make gawk input-remapper inkscape virt-manager qemu-system suckless-tools python3-gi gir1.2-gtk-3.0 |
 | `server-programs`|         | yes    | micro git kitty-terminfo (so ssh from kitty works) |
 | `dotfiles`       | yes     | yes    | `~/.bashrc` |
 | `micro`          | yes     | yes    | micro bindings and settings (copy/paste works over ssh, see [Micro](#micro)) |
@@ -98,6 +98,15 @@ the part it belongs to.
 * Looks like GNOME Terminal: block cursor and a `user@host: dir` window title (kitty's shell
   integration is told to leave both alone), and `ls` colours match because `.bashrc` turns
   bold colours into bright ones in kitty (GNOME's "bold is bright", which kitty doesn't have).
+* Closing asks like GNOME Terminal: the same GTK dialog ("Close this terminal?"), and only when
+  something other than the shell is running. `~/.config/kitty/close-dialog.py` does both halves:
+  kitty loads it as a `watcher` to replace its own text prompt, then runs it to show the dialog
+  (that needs `python3-gi` and `gir1.2-gtk-3.0`). If the dialog can't open, kitty's own prompt
+  is used. Ctrl+Shift+W asks too. A kitty that was already running keeps its old prompt until
+  you reload its config (Ctrl+Shift+F5) *and then* open a new window; that switches the
+  windows already open too. Like GNOME, it doesn't ask about background (`&`) or suspended
+  (Ctrl+Z) jobs, or a program that replaced the shell (`exec`, `kitty some-program`). It hooks kitty's internals
+  (written for 0.32.2), so look here first if closing misbehaves after a kitty update.
 * Fast start (~1s down to ~0.2s):
   * `~/.local/bin/kitty` wraps the real kitty. kitty's Python runs with `-OO`, but Ubuntu
     ships no `*.opt-2.pyc` files and `/usr` isn't writable, so every launch recompiled ~200
